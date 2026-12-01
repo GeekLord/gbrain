@@ -118,7 +118,9 @@ Instead it says so. A `put_page`, `gbrain import` or `gbrain sync` that stores s
 `privacy_label_ignored` safety notice: it names the key and the value (an import or sync counts pages by value and names
 no page), leaves out the git sentence on a repo-less source, and its fix asks the user before adding
 `visibility: private`. `gbrain doctor --only privacy_label_ignored` counts the stored pages by value: a value containing
-private, confidential, secret, restricted, personal, health or therapy (any case) is a warning, any other value is
+private, confidential, secret, restricted, personal, health, therapy, sensitive, classified, privileged, medical, PII,
+do not share or owner-only (any case, as a word of its own or with a plain ending such as `trade secrets` or
+`privateNotes`, and not negated as in `non-confidential`, `not private` or `unrestricted`) is a warning, any other value is
 information, and the fix is the read-only listing `gbrain list --where <key>=<value> --json`. To keep such a page private,
 add `visibility: private` to its frontmatter.
 
@@ -362,6 +364,14 @@ purpose. A count that fails prints "count unknown" with `gbrain doctor --only op
 setup carries on. A one-person brain, or one with `access.serves` set to `one`, runs no count, and
 `gbrain access serves --no-open-pages` skips it. `--labelled-only` is
 opt-in and never applies to the owner: with the owner in the roster the run is BLOCKED before anything is written.
+
+### What no one can reach any more
+
+Doctor also warns, read-only, about the opposite problem: a shared source no enabled member's key reads
+(`access_shared_source_unread`), pages no enabled member reads, such as a leaver's pages
+(`access_pages_read_by_nobody`, see [member handover](member-handover.md)), and live keys of disabled or removed members
+(`access_disabled_member_credentials`). Each names a count, a few examples and a read-only command to look closer; the
+fixes are in [troubleshooting](troubleshooting.md#access-reach).
 
 ### Who read what (`gbrain access log`, `gbrain access who-read`)
 
